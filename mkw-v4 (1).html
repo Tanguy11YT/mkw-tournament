@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MKW Community Tournament – Samedi 27 Juin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/*==========================================
+  ROOT & RESET
+==========================================*/
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06070D;--bg2:#0A0D17;--blue:#00B7FF;--yellow:#FFD400;
+  --white:#FFF;--card:#111827;--card2:#0D1520;--red:#FF4444;
+  --green:#00FF88;--pink:#FF69B4;--orange:#FF8C00;--purple:#A855F7;
+  --discord:#5865F2;
+  --ft:'Orbitron',sans-serif;--fb:'Inter',sans-serif;
+  --r:16px;--rs:10px;--tr:.3s cubic-bezier(.4,0,.2,1);
+  --gblue:0 0 20px rgba(0,183,255,.5),0 0 60px rgba(0,183,255,.18);
+  --gyellow:0 0 20px rgba(255,212,0,.5),0 0 60px rgba(255,212,0,.18);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--white);font-family:var(--fb);line-height:1.6;overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;color:inherit;font-family:inherit}
+
+/*==========================================
+  UTILITIES
+==========================================*/
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.gt{background:linear-gradient(135deg,var(--blue),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.eyebrow{display:inline-block;font-family:var(--ft);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:12px;padding:4px 14px;border:1px solid rgba(0,183,255,.3);border-radius:100px;background:rgba(0,183,255,.06)}
+.sec-head{text-align:center;margin-bottom:60px}
+.sec-head h2{font-family:var(--ft);font-size:clamp(1.8rem,4vw,2.9rem);font-weight:900;line-height:1.2;margin-bottom:14px}
+.sec-sub{color:rgba(255,255,255,.55);max-width:580px;margin:0 auto;font-size:.88rem;line-height:1.7}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+.glow-blue{box-shadow:var(--gblue)}
+.glow-yellow{box-shadow:var(--gyellow)}
+
+/*==========================================
+  TOP NAVBAR
+==========================================*/
+.topbar{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;transition:background var(--tr),border-color var(--tr)}
+.topbar.scrolled{background:rgba(6,7,13,.95);backdrop-filter:blur(24px);border-bottom:1px solid rgba(0,183,255,.1)}
+.topbar-inner{max-width:1400px;width:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:20px}
+.tb-logo{display:flex;align-items:center;gap:8px;font-family:var(--ft);font-weight:900;flex-shrink:0}
+.lmk{color:var(--blue);font-size:1.2rem}.lw{color:var(--yellow);font-size:1.2rem}
+.ltag{font-size:.48rem;letter-spacing:.12em;color:rgba(255,255,255,.35)}
+.tb-tabs{display:flex;gap:4px;margin:0 auto}
+.tb-tab{font-family:var(--ft);font-size:.65rem;letter-spacing:.06em;padding:7px 16px;border-radius:8px;color:rgba(255,255,255,.55);transition:all var(--tr);border:1px solid transparent}
+.tb-tab:hover{color:var(--white);background:rgba(255,255,255,.05)}
+.tb-tab.active{color:var(--blue);background:rgba(0,183,255,.1);border-color:rgba(0,183,255,.25)}
+.tb-discord{display:flex;align-items:center;gap:7px;background:var(--discord);color:var(--white);font-family:var(--ft);font-weight:700;font-size:.65rem;letter-spacing:.06em;padding:8px 16px;border-radius:8px;transition:all var(--tr);flex-shrink:0}
+.tb-discord:hover{background:#4752d4;box-shadow:0 0 20px rgba(88,101,242,.4);transform:translateY(-1px)}
+.tb-burger{display:none;flex-direction:column;gap:5px;padding:4px}
+.tb-burger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:var(--tr)}
+
+/*==========================================
+  MAIN TABS SYSTEM
+==========================================*/
+.tab-page{display:none;min-height:100vh}
+.tab-page.active{display:block}
+
+/*==========================================
+  HERO
+==========================================*/
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-top:64px}
+#circuitCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 40%,rgba(0,183,255,.07) 0%,transparent 65%),radial-gradient(ellipse 50% 35% at 15% 75%,rgba(255,212,0,.05) 0%,transparent 55%),linear-gradient(to bottom,rgba(6,7,13,.08) 0%,rgba(6,7,13,.72) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:60px 24px 80px;max-width:900px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--ft);font-size:.6rem;letter-spacing:.22em;color:var(--blue);border:1px solid rgba(0,183,255,.35);background:rgba(0,183,255,.07);padding:7px 18px;border-radius:100px;margin-bottom:28px;animation:pulseBadge 2.5s ease-in-out infinite}
+@keyframes pulseBadge{0%,100%{border-color:rgba(0,183,255,.35);box-shadow:none}50%{border-color:rgba(0,183,255,.85);box-shadow:0 0 18px rgba(0,183,255,.35)}}
+.hero-title{font-family:var(--ft);font-weight:900;line-height:.95;margin-bottom:22px}
+.ht-mk{display:block;font-size:clamp(2.6rem,8.5vw,6.5rem);color:var(--white);letter-spacing:-.02em;text-shadow:0 0 50px rgba(0,183,255,.25)}
+.ht-world{display:block;font-size:clamp(3.2rem,10.5vw,8.5rem);letter-spacing:-.03em;background:linear-gradient(135deg,var(--blue) 0%,#80DFFF 40%,var(--yellow) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:worldGlow 3.5s ease-in-out infinite;filter:drop-shadow(0 0 35px rgba(0,183,255,.38))}
+@keyframes worldGlow{0%,100%{filter:drop-shadow(0 0 30px rgba(0,183,255,.38))}50%{filter:drop-shadow(0 0 60px rgba(255,212,0,.55)) drop-shadow(0 0 100px rgba(0,183,255,.28))}}
+.hero-date{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.hd-day{font-family:var(--ft);font-size:clamp(.95rem,2.2vw,1.3rem);font-weight:700;color:var(--yellow);text-shadow:0 0 20px rgba(255,212,0,.4)}
+.hd-sep{color:rgba(255,255,255,.25);font-size:1.1rem}
+.hd-time{font-family:var(--ft);font-size:clamp(.82rem,1.8vw,1rem);color:rgba(255,255,255,.6)}
+.hero-pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.hpill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.09);border-radius:100px;padding:8px 18px;font-size:.78rem;color:rgba(255,255,255,.75);transition:all var(--tr)}
+.hpill:hover{border-color:rgba(0,183,255,.3);color:var(--white)}
+.hpill-ico{font-size:1rem}
+.hero-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.hbtn{display:inline-flex;align-items:center;gap:8px;font-family:var(--ft);font-weight:700;font-size:.72rem;letter-spacing:.07em;padding:14px 26px;border-radius:12px;transition:all var(--tr);border:2px solid transparent}
+.hbtn-discord{background:var(--discord);color:var(--white)}.hbtn-discord:hover{background:#4752d4;box-shadow:0 0 28px rgba(88,101,242,.45);transform:translateY(-2px)}
+.hbtn-primary{background:linear-gradient(135deg,var(--blue),#005FCC);color:var(--white);box-shadow:var(--gblue)}.hbtn-primary:hover{box-shadow:0 0 40px rgba(0,183,255,.65);transform:translateY(-2px)}
+.hbtn-ghost{background:transparent;color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.18)}.hbtn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.scroll-ind{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:rgba(255,255,255,.3);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;font-family:var(--ft);animation:scrollPulse 2s ease-in-out infinite}
+.scroll-arr{width:14px;height:14px;border-right:2px solid rgba(255,255,255,.3);border-bottom:2px solid rgba(255,255,255,.3);transform:rotate(45deg)}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:translateX(-50%) translateY(0)}50%{opacity:.9;transform:translateX(-50%) translateY(7px)}}
+
+/*==========================================
+  SECTIONS GENERIC
+==========================================*/
+.section{padding:96px 0}
+.section-alt{background:rgba(255,255,255,.016)}
+
+/*==========================================
+  FEATURE CARDS (TOURNOI)
+==========================================*/
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.feat-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:26px;transition:all var(--tr);position:relative;overflow:hidden}
+.feat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,183,255,.04),transparent);opacity:0;transition:opacity var(--tr)}
+.feat-card:hover{border-color:rgba(0,183,255,.3);transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.feat-card:hover::before{opacity:1}
+.feat-ico{font-size:2rem;margin-bottom:14px}
+.feat-card h3{font-family:var(--ft);font-size:.88rem;font-weight:700;margin-bottom:8px}
+.feat-card p{font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.6}
+.feat-accent{background:linear-gradient(135deg,rgba(0,183,255,.09),rgba(255,212,0,.04));border-color:rgba(0,183,255,.22) !important}
+
+.info-banner{margin-top:36px;background:rgba(0,183,255,.06);border:1px solid rgba(0,183,255,.18);border-radius:var(--r);padding:20px 26px;display:flex;align-items:flex-start;gap:14px}
+.info-banner .ib-ico{font-size:1.3rem;flex-shrink:0;margin-top:1px}
+.info-banner p{font-size:.84rem;color:rgba(255,255,255,.68);line-height:1.7}
+.info-banner strong{color:var(--blue)}
+
+/*==========================================
+  MODE CARDS
+==========================================*/
+.modes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.mode-card{position:relative;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:30px 26px;overflow:hidden;transition:all var(--tr)}
+.mode-card:hover{transform:scale(1.035) translateY(-5px);border-color:var(--mc);box-shadow:0 0 40px color-mix(in srgb,var(--mc) 25%,transparent),0 20px 50px rgba(0,0,0,.45)}
+.mode-glow{position:absolute;top:-50px;right:-50px;width:130px;height:130px;background:var(--mc);border-radius:50%;filter:blur(55px);opacity:.12;transition:opacity var(--tr);pointer-events:none}
+.mode-card:hover .mode-glow{opacity:.28}
+.mode-ico{font-size:2.4rem;margin-bottom:14px}
+.mode-card h3{font-family:var(--ft);font-size:.9rem;font-weight:700;color:var(--mc);margin-bottom:9px}
+.mode-card p{font-size:.81rem;color:rgba(255,255,255,.55);line-height:1.55;margin-bottom:14px}
+.mode-tag{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mc);border:1px solid var(--mc);padding:3px 10px;border-radius:100px;opacity:.65}
+
+/*==========================================
+  SCORING
+==========================================*/
+.scoring-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.score-box{background:var(--card);border-radius:var(--r);padding:28px;margin-bottom:20px}
+.score-box-accent{background:linear-gradient(135deg,rgba(0,183,255,.09),rgba(255,212,0,.04));border:1px solid rgba(0,183,255,.22);text-align:center}
+.sb-title{font-family:var(--ft);font-size:.95rem;font-weight:900;color:var(--blue);margin-bottom:8px}
+.sb-sub{font-size:.82rem;color:rgba(255,255,255,.5)}
+.sb-sub strong{color:var(--yellow)}
+.sb-label{font-family:var(--ft);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:14px}
+.calc-rows{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.calc-row{display:grid;grid-template-columns:105px 48px 16px 52px;align-items:center;gap:8px}
+.cr-mode{font-size:.82rem;color:rgba(255,255,255,.62)}
+.cr-place{font-family:var(--ft);font-size:.85rem;text-align:center;color:rgba(255,255,255,.75)}
+.cr-arr{color:rgba(255,255,255,.2);text-align:center;font-size:.75rem}
+.cr-score{font-family:var(--ft);font-size:.92rem;font-weight:700;color:var(--white);text-align:center}
+.c-g{color:var(--green)}.c-r{color:var(--red)}.c-y{color:var(--yellow)}
+.calc-result{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+.cr-f{font-size:.8rem;color:rgba(255,255,255,.45)}
+.cr-eq{color:rgba(255,255,255,.2)}
+.cr-v{font-family:var(--ft);font-size:1.5rem;font-weight:900;color:var(--blue);text-shadow:0 0 22px rgba(0,183,255,.5)}
+.sg-rows{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.sg-row{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:rgba(255,255,255,.03);border-radius:8px;font-size:.82rem}
+.sg-name{font-family:var(--ft);font-size:.67rem;color:rgba(255,255,255,.45)}
+.sg-score{font-family:var(--ft);font-size:.9rem;font-weight:700;color:var(--blue)}
+.sg-total{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:rgba(0,183,255,.07);border:1px solid rgba(0,183,255,.18);border-radius:8px}
+.sg-tl{font-family:var(--ft);font-size:.65rem;color:rgba(255,255,255,.4)}
+.sg-tv{font-family:var(--ft);font-size:1rem;font-weight:900;color:var(--yellow)}
+.podium-area{text-align:center;margin-top:32px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:180px;max-width:260px;margin:0 auto 10px}
+.pp{display:flex;flex-direction:column;align-items:center;gap:7px;width:76px}
+.pp-bar{width:100%;border-radius:7px 7px 0 0}
+.pp-1st .pp-bar{height:120px;background:linear-gradient(to top,var(--yellow),rgba(255,212,0,.18));box-shadow:0 0 22px rgba(255,212,0,.4)}
+.pp-2nd .pp-bar{height:85px;background:linear-gradient(to top,rgba(192,192,192,.4),rgba(192,192,192,.04))}
+.pp-3rd .pp-bar{height:55px;background:linear-gradient(to top,rgba(205,127,50,.4),rgba(205,127,50,.04))}
+.pp-rank{font-family:var(--ft);font-size:.95rem;font-weight:900}
+.pp-lbl{font-size:1.2rem}
+.podium-note{font-size:.76rem;color:rgba(255,255,255,.35)}
+
+/*==========================================
+  FORMAT SHUFFLES GRID
+==========================================*/
+.shuffles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-bottom:28px}
+.sc{background:var(--card);border-radius:var(--rs);padding:20px 18px;border-left:4px solid currentColor;transition:all var(--tr);position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,currentColor 6%,transparent),transparent);opacity:0;transition:opacity var(--tr)}
+.sc:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sc:hover::after{opacity:1}
+.cs{color:var(--blue)}.cc{color:var(--red)}.ct{color:var(--green)}.cl{color:var(--orange)}.cf{color:var(--yellow)}
+.sc-num{font-family:var(--ft);font-size:.75rem;font-weight:700;margin-bottom:9px;color:currentColor;position:relative;z-index:1}
+.sc-modes{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;position:relative;z-index:1}
+.sc-modes span{font-size:.77rem;color:rgba(255,255,255,.62)}
+.sc-dur{font-size:.64rem;color:rgba(255,255,255,.28);font-family:var(--ft);position:relative;z-index:1}
+.sc-obj{font-size:.7rem;color:rgba(255,255,255,.38);margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);font-style:italic;position:relative;z-index:1}
+.shuffle-legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.leg{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-family:var(--ft);padding:4px 12px;border-radius:100px;border:1px solid currentColor;opacity:.6;transition:opacity var(--tr)}
+.leg:hover{opacity:1}
+
+/*==========================================
+  TIMELINE
+==========================================*/
+.tl-outer{max-width:780px;margin:0 auto;position:relative}
+.tl-outer::before{content:'';position:absolute;left:126px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--blue),var(--yellow),var(--blue));opacity:.22}
+.tl-item{display:grid;grid-template-columns:116px 26px 1fr;gap:0 18px;align-items:center;margin-bottom:16px;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+.tl-item.tl-vis{opacity:1;transform:translateY(0)}
+.tl-pause-row{margin:22px 0}
+.tl-time{text-align:right;font-family:var(--ft);font-size:.67rem;font-weight:700;color:rgba(255,255,255,.4);line-height:1.4}
+.tl-dot{width:14px;height:14px;border-radius:50%;background:var(--blue);border:2px solid var(--bg);box-shadow:0 0 10px rgba(0,183,255,.6);z-index:1;justify-self:center;flex-shrink:0;transition:all var(--tr)}
+.tl-dot.d-c{background:var(--red);box-shadow:0 0 10px rgba(255,68,68,.6)}
+.tl-dot.d-t{background:var(--green);box-shadow:0 0 10px rgba(0,255,136,.6)}
+.tl-dot.d-l{background:var(--orange);box-shadow:0 0 10px rgba(255,140,0,.6)}
+.tl-dot.d-f{background:var(--yellow);box-shadow:0 0 16px rgba(255,212,0,.85);width:18px;height:18px}
+.tl-dot.d-p{background:rgba(255,255,255,.12);box-shadow:none;width:10px;height:10px}
+.tl-dot.d-end{background:var(--yellow);box-shadow:0 0 22px rgba(255,212,0,.9);width:20px;height:20px}
+.tl-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--rs);padding:14px 18px;transition:all var(--tr)}
+.tl-card:hover{border-color:rgba(0,183,255,.22);transform:translateX(4px)}
+.tc-c{border-left:3px solid var(--red)}.tc-t{border-left:3px solid var(--green)}.tc-l{border-left:3px solid var(--orange)}
+.tc-f{border-left:3px solid var(--yellow);background:rgba(255,212,0,.04)}.tc-end{border-left:3px solid var(--yellow);background:rgba(255,212,0,.06)}
+.tc-p{border-style:dashed;opacity:.5;background:transparent}
+.tl-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;gap:10px}
+.tl-title{font-family:var(--ft);font-size:.78rem;font-weight:700}
+.tl-dur{font-size:.63rem;color:rgba(255,255,255,.28);font-family:var(--ft);flex-shrink:0}
+.tl-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.tl-tag{font-size:.66rem;background:rgba(255,255,255,.055);border-radius:6px;padding:2px 8px;color:rgba(255,255,255,.58)}
+.tl-obj{font-size:.74rem;color:rgba(255,255,255,.38);font-style:italic}
+.tl-note{font-size:.72rem;color:rgba(0,183,255,.65);margin-top:5px;padding-top:5px;border-top:1px solid rgba(0,183,255,.1)}
+
+/*==========================================
+  RULES
+==========================================*/
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.rule-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:26px;transition:all var(--tr)}
+.rule-card:hover{border-color:rgba(0,183,255,.18);transform:translateY(-3px)}
+.rule-ico{font-size:1.9rem;margin-bottom:12px}
+.rule-card h3{font-family:var(--ft);font-size:.85rem;font-weight:700;color:var(--blue);margin-bottom:12px}
+.rule-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.rule-card li{font-size:.8rem;color:rgba(255,255,255,.58);padding-left:14px;position:relative}
+.rule-card li::before{content:'›';position:absolute;left:0;color:var(--blue)}
+
+/*==========================================
+  CASHPRIZE
+==========================================*/
+.cp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.cp-box{text-align:center;background:var(--card);border:1px solid rgba(255,212,0,.18);border-radius:var(--r);padding:44px;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(255,212,0,.05) 0%,var(--card) 70%)}
+.cp-label{font-family:var(--ft);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px}
+.cp-amount{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-bottom:10px}
+#cpAmount{font-family:var(--ft);font-size:clamp(3rem,7vw,5.5rem);font-weight:900;color:var(--yellow);text-shadow:0 0 50px rgba(255,212,0,.55)}
+.cp-cur{font-family:var(--ft);font-size:2rem;color:var(--yellow);opacity:.65}
+.cp-note{font-size:.76rem;color:rgba(255,255,255,.32);max-width:260px;margin:0 auto}
+.cp-podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:210px}
+.cpod{display:flex;flex-direction:column;align-items:center;gap:9px;width:95px}
+.cpod-bar{width:100%;border-radius:8px 8px 0 0}
+.cpod-1st .cpod-bar{height:140px;background:linear-gradient(to top,var(--yellow),rgba(255,212,0,.1));box-shadow:0 0 28px rgba(255,212,0,.45)}
+.cpod-2nd .cpod-bar{height:95px;background:linear-gradient(to top,rgba(192,192,192,.4),rgba(192,192,192,.04))}
+.cpod-3rd .cpod-bar{height:65px;background:linear-gradient(to top,rgba(205,127,50,.4),rgba(205,127,50,.04))}
+.cpod-pct{font-family:var(--ft);font-size:.72rem;font-weight:700;color:var(--yellow)}
+.cpod-rank{font-size:.78rem;color:rgba(255,255,255,.5);text-align:center}
+
+/*==========================================
+  RANKING PAGE
+==========================================*/
+#page-classement .rank-hero{background:radial-gradient(ellipse 70% 50% at 50% 30%,rgba(0,183,255,.07) 0%,transparent 65%);padding:100px 0 60px;text-align:center}
+#page-classement .rank-hero h1{font-family:var(--ft);font-size:clamp(2rem,5vw,3.5rem);font-weight:900;margin-bottom:12px}
+#page-classement .rank-hero p{color:rgba(255,255,255,.5);font-size:.9rem}
+.rank-live-badge{display:inline-flex;align-items:center;gap:7px;font-family:var(--ft);font-size:.6rem;letter-spacing:.12em;color:var(--green);border:1px solid rgba(0,255,136,.3);background:rgba(0,255,136,.07);padding:5px 14px;border-radius:100px;margin-bottom:20px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:livePulse 1.2s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.rank-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.rank-search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 16px;flex:1;max-width:320px}
+.rank-search input{background:none;border:none;outline:none;color:var(--white);font-family:var(--fb);font-size:.85rem;width:100%}
+.rank-search input::placeholder{color:rgba(255,255,255,.3)}
+.rank-sync-btn{display:flex;align-items:center;gap:7px;background:rgba(0,183,255,.1);border:1px solid rgba(0,183,255,.25);border-radius:10px;padding:10px 18px;color:var(--blue);font-family:var(--ft);font-size:.65rem;letter-spacing:.06em;transition:all var(--tr)}
+.rank-sync-btn:hover{background:rgba(0,183,255,.18);transform:translateY(-1px)}
+.rank-sync-btn svg{transition:transform .6s ease}
+.rank-sync-btn.spinning svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rt-wrap{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);overflow:hidden;overflow-x:auto}
+.rt-head{display:grid;grid-template-columns:54px 160px repeat(10,56px) 88px;padding:13px 20px;background:rgba(0,183,255,.07);border-bottom:1px solid rgba(255,255,255,.07);font-family:var(--ft);font-size:.58rem;letter-spacing:.07em;color:var(--blue);text-transform:uppercase;min-width:960px;gap:4px}
+.rt-head span,.rt-row span{display:flex;align-items:center}
+.rt-head span{color:var(--blue)}
+.rt-empty{padding:64px 20px;text-align:center;color:rgba(255,255,255,.28)}
+.rt-empty .re-ico{font-size:3rem;display:block;margin-bottom:14px}
+.rt-empty p{font-size:.9rem;margin-bottom:5px}
+.rt-empty small{font-size:.74rem;opacity:.5}
+.rt-row{display:grid;grid-template-columns:54px 160px repeat(10,56px) 88px;padding:11px 20px;border-bottom:1px solid rgba(255,255,255,.04);font-size:.8rem;align-items:center;min-width:960px;gap:4px;transition:background var(--tr)}
+.rt-row:hover{background:rgba(255,255,255,.025)}
+.rt-row.rt-top1{background:rgba(255,212,0,.06);border-left:3px solid var(--yellow)}
+.rt-row.rt-top2{background:rgba(192,192,192,.04);border-left:3px solid rgba(192,192,192,.4)}
+.rt-row.rt-top3{background:rgba(205,127,50,.04);border-left:3px solid rgba(205,127,50,.4)}
+.rt-rank{font-family:var(--ft);font-weight:700;color:var(--yellow)}
+.rt-player{font-weight:600;display:flex;align-items:center;gap:8px}
+.rt-avatar{width:26px;height:26px;border-radius:50%;background:rgba(0,183,255,.2);border:1px solid rgba(0,183,255,.3);display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;overflow:hidden}
+.rt-avatar img{width:100%;height:100%;object-fit:cover}
+.rt-score-cell{font-family:var(--ft);font-size:.75rem;font-weight:600}
+.rt-total{font-family:var(--ft);font-weight:700;justify-content:flex-end;color:var(--blue)}
+.rt-total.best{color:var(--yellow) !important}
+.rank-gs-info{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 16px;background:rgba(0,183,255,.05);border:1px solid rgba(0,183,255,.12);border-radius:var(--rs);font-size:.76rem;color:rgba(255,255,255,.4)}
+.rank-gs-info a{color:var(--blue);text-decoration:underline}
+.rank-stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:44px}
+.rank-stat-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--rs);padding:20px;text-align:center;transition:all var(--tr)}
+.rank-stat-card:hover{border-color:rgba(0,183,255,.2);transform:translateY(-2px)}
+.rsc-val{font-family:var(--ft);font-size:1.6rem;font-weight:900;color:var(--blue);display:block;margin-bottom:4px}
+.rsc-lbl{font-size:.72rem;color:rgba(255,255,255,.4);font-family:var(--ft);letter-spacing:.08em;text-transform:uppercase}
+
+/*==========================================
+  INSCRIPTION PAGE
+==========================================*/
+#page-inscription .ins-hero{padding:100px 0 60px;text-align:center;background:radial-gradient(ellipse 70% 50% at 50% 30%,rgba(0,183,255,.06) 0%,transparent 65%)}
+#page-inscription .ins-hero h1{font-family:var(--ft);font-size:clamp(2rem,5vw,3.5rem);font-weight:900;margin-bottom:12px}
+.ins-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:start}
+.ins-main{display:flex;flex-direction:column;gap:24px}
+.ins-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:32px;transition:all var(--tr)}
+
+/* Discord OAuth */
+.discord-login{text-align:center;padding:40px}
+.dl-title{font-family:var(--ft);font-size:1rem;font-weight:700;margin-bottom:10px;color:var(--white)}
+.dl-sub{font-size:.83rem;color:rgba(255,255,255,.5);margin-bottom:28px;line-height:1.6}
+.dl-btn{display:inline-flex;align-items:center;gap:10px;background:var(--discord);color:var(--white);font-family:var(--ft);font-weight:700;font-size:.82rem;letter-spacing:.06em;padding:16px 32px;border-radius:12px;transition:all var(--tr);border:none;cursor:pointer}
+.dl-btn:hover{background:#4752d4;box-shadow:0 0 32px rgba(88,101,242,.5);transform:translateY(-2px)}
+.dl-note{font-size:.72rem;color:rgba(255,255,255,.28);margin-top:14px}
+
+/* Profile connected */
+.discord-profile{display:flex;align-items:center;gap:16px;padding:16px 0;margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,.07)}
+.dp-avatar{width:56px;height:56px;border-radius:50%;border:2px solid var(--discord);overflow:hidden;flex-shrink:0}
+.dp-avatar img{width:100%;height:100%;object-fit:cover}
+.dp-avatar-placeholder{width:56px;height:56px;border-radius:50%;background:var(--discord);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.dp-info h4{font-family:var(--ft);font-size:.9rem;font-weight:700;margin-bottom:3px}
+.dp-info span{font-size:.78rem;color:rgba(255,255,255,.45)}
+.dp-badge{background:rgba(88,101,242,.15);border:1px solid rgba(88,101,242,.3);border-radius:6px;padding:2px 8px;font-size:.62rem;font-family:var(--ft);color:#7289DA;margin-left:8px}
+.dp-disconnect{font-size:.72rem;color:rgba(255,68,68,.6);margin-left:auto;padding:6px 12px;border-radius:8px;transition:all var(--tr);cursor:pointer}
+.dp-disconnect:hover{background:rgba(255,68,68,.1);color:var(--red)}
+
+/* Form */
+.ins-form{display:flex;flex-direction:column;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-family:var(--ft);font-size:.65rem;letter-spacing:.1em;color:rgba(255,255,255,.5);text-transform:uppercase}
+.form-input{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:12px 16px;color:var(--white);font-family:var(--fb);font-size:.88rem;transition:all var(--tr);outline:none}
+.form-input:focus{border-color:rgba(0,183,255,.4);background:rgba(0,183,255,.04);box-shadow:0 0 0 3px rgba(0,183,255,.1)}
+.form-input::placeholder{color:rgba(255,255,255,.25)}
+.form-input:disabled{opacity:.5;cursor:not-allowed}
+.form-select{appearance:none;background:rgba(255,255,255,.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='rgba(255,255,255,0.4)' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:12px 16px;color:var(--white);font-family:var(--fb);font-size:.88rem;transition:all var(--tr);outline:none;cursor:pointer}
+.form-select:focus{border-color:rgba(0,183,255,.4)}
+.form-select option{background:#1a1a2e;color:var(--white)}
+.form-check{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.form-check input{width:18px;height:18px;accent-color:var(--blue);flex-shrink:0;margin-top:2px}
+.form-check span{font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.5}
+.form-check span a{color:var(--blue);text-decoration:underline}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-submit{background:linear-gradient(135deg,var(--blue),#0060D4);color:var(--white);font-family:var(--ft);font-weight:700;font-size:.8rem;letter-spacing:.08em;padding:16px;border-radius:12px;transition:all var(--tr);border:none;cursor:pointer;margin-top:6px}
+.form-submit:hover{box-shadow:0 0 32px rgba(0,183,255,.5);transform:translateY(-2px)}
+.form-submit:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.form-error{font-size:.76rem;color:var(--red);margin-top:2px;display:none}
+.form-error.show{display:block}
+
+/* Sidebar */
+.ins-sidebar{display:flex;flex-direction:column;gap:20px}
+.ins-info-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:24px}
+.iic-title{font-family:var(--ft);font-size:.78rem;font-weight:700;margin-bottom:14px;color:var(--blue)}
+.spots-bar{background:rgba(255,255,255,.06);border-radius:100px;height:8px;overflow:hidden;margin-bottom:8px}
+.spots-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width 1s ease}
+.spots-text{display:flex;justify-content:space-between;font-size:.76rem;color:rgba(255,255,255,.45);margin-bottom:16px}
+.spots-text strong{color:var(--yellow)}
+.ins-checklist{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ins-checklist li{display:flex;align-items:center;gap:10px;font-size:.82rem;color:rgba(255,255,255,.65)}
+.ins-checklist li span:first-child{font-size:1rem;flex-shrink:0}
+.ins-discord-block{background:linear-gradient(135deg,rgba(88,101,242,.1),rgba(88,101,242,.04));border:1px solid rgba(88,101,242,.25);border-radius:var(--r);padding:22px}
+.idb-title{font-family:var(--ft);font-size:.78rem;font-weight:700;color:#7289DA;margin-bottom:7px}
+.idb-text{font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:14px;line-height:1.6}
+.idb-link{display:inline-flex;align-items:center;gap:7px;background:var(--discord);color:var(--white);font-family:var(--ft);font-size:.68rem;font-weight:700;letter-spacing:.06em;padding:9px 18px;border-radius:8px;transition:all var(--tr)}
+.idb-link:hover{background:#4752d4;transform:translateY(-1px)}
+
+/* Success state */
+.ins-success{text-align:center;padding:48px 32px}
+.is-ico{font-size:4rem;margin-bottom:20px;display:block;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.is-title{font-family:var(--ft);font-size:1.2rem;font-weight:900;color:var(--green);margin-bottom:10px}
+.is-sub{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:24px}
+.is-tag{display:inline-block;background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.25);border-radius:8px;padding:8px 16px;font-family:var(--ft);font-size:.72rem;color:var(--green);margin-bottom:20px}
+
+/*==========================================
+  FAQ
+==========================================*/
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--rs);overflow:hidden;transition:border-color var(--tr)}
+.faq-item.open{border-color:rgba(0,183,255,.22)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:17px 22px;background:none;border:none;color:var(--white);font-family:var(--fb);font-size:.87rem;font-weight:600;text-align:left;cursor:pointer;gap:14px;transition:color var(--tr)}
+.faq-q:hover{color:var(--blue)}
+.faq-chev{font-size:.56rem;color:rgba(255,255,255,.3);transition:transform var(--tr);flex-shrink:0}
+.faq-item.open .faq-chev{transform:rotate(180deg);color:var(--blue)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 22px 17px;font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.65}
+.faq-a p strong{color:var(--blue)}
+.faq-item.open .faq-a{max-height:320px}
+
+/*==========================================
+  FOOTER
+==========================================*/
+.footer{background:rgba(255,255,255,.015);border-top:1px solid rgba(255,255,255,.06);padding:36px 0;margin-top:0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
+.footer-logo{display:flex;align-items:center;gap:7px;font-family:var(--ft);font-size:.78rem;color:rgba(255,255,255,.45)}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links button{font-size:.74rem;color:rgba(255,255,255,.32);transition:color var(--tr);background:none;border:none;cursor:pointer;font-family:var(--fb)}
+.footer-links button:hover{color:var(--blue)}
+.footer-copy{font-size:.68rem;color:rgba(255,255,255,.22);text-align:right;line-height:1.6}
+.gg{text-align:center;padding-top:22px;font-family:var(--ft);font-size:.72rem;color:rgba(255,255,255,.22);letter-spacing:.1em}
+
+/* ── PODIUM ─────────────────────────────────── */
+.pod-avatar{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-family:var(--ft);font-size:.85rem;font-weight:700;margin:0 auto 6px;overflow:hidden}
+.pod-avatar img{width:100%;height:100%;object-fit:cover}
+.pod-avatar-gold{border-color:var(--yellow);background:rgba(255,212,0,.12);box-shadow:0 0 16px rgba(255,212,0,.3)}
+.pod-name{font-family:var(--ft);font-size:.72rem;font-weight:700;color:var(--white);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100px;margin:0 auto 4px}
+.pod-score{font-size:.75rem;color:var(--blue);font-family:var(--ft);font-weight:700}
+
+/* ── RANK TABLE LOADING ──────────────────────── */
+.rt-loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:52px 20px;color:rgba(255,255,255,.4);font-size:.85rem}
+.rt-loading-spinner{width:22px;height:22px;border:2px solid rgba(0,183,255,.2);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+.rt-error{padding:40px 24px;text-align:center;color:rgba(255,255,255,.4)}
+.rt-error .re-ico{font-size:2.2rem;display:block;margin-bottom:10px}
+.rt-error p{font-size:.85rem;margin-bottom:12px}
+.rt-error button{background:rgba(255,68,68,.1);border:1px solid rgba(255,68,68,.3);border-radius:8px;padding:8px 18px;color:var(--red);font-family:var(--ft);font-size:.65rem;letter-spacing:.06em;cursor:pointer;transition:all var(--tr)}
+.rt-error button:hover{background:rgba(255,68,68,.2)}
+.rank-last-sync{font-size:.7rem;color:rgba(255,255,255,.28);margin-left:auto;display:flex;align-items:center;gap:5px}
+.rank-last-sync .sync-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+/*==========================================
+  RESPONSIVE
+==========================================*/
+@media(max-width:1024px){
+  .tb-tabs{gap:2px}
+  .tb-tab{font-size:.58rem;padding:6px 12px}
+  .scoring-grid,.cp-wrap,.ins-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .tb-tabs,.tb-discord{display:none}
+  .tb-burger{display:flex;margin-left:auto}
+  .tb-tabs.open{display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:rgba(6,7,13,.97);backdrop-filter:blur(20px);padding:20px;gap:6px;border-bottom:1px solid rgba(255,255,255,.07);z-index:199}
+  .tb-tabs.open .tb-discord-mobile{display:flex}
+  .section{padding:70px 0}
+  .tl-outer::before{left:88px}
+  .tl-item{grid-template-columns:78px 20px 1fr}
+  .tl-time{font-size:.6rem}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .hero-stats{padding:12px 14px}.stat{padding:0 10px}
+  .shuffles-grid{grid-template-columns:1fr 1fr}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+  .footer-copy{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+/*==========================================
+  KARTS ANIMÉS + TROPHÉE HERO
+==========================================*/
+.kart-lane{position:absolute;bottom:80px;left:0;right:0;overflow:hidden;pointer-events:none;z-index:1;height:48px}
+.kart{position:absolute;font-size:1.8rem;bottom:0;animation:kartRun linear infinite;filter:drop-shadow(0 0 8px rgba(0,183,255,.6));transform:scaleX(-1)}
+.kart1{animation-duration:12s;animation-delay:0s;bottom:4px}
+.kart2{animation-duration:17s;animation-delay:-5s;bottom:12px;font-size:1.4rem;opacity:.7}
+.kart3{animation-duration:22s;animation-delay:-10s;bottom:2px;font-size:1.1rem;opacity:.5}
+@keyframes kartRun{from{left:-80px}to{left:110%}}
+.trophy-wrap{display:flex;justify-content:center}
+.trophy-anim{font-size:2.8rem;display:inline-block;animation:trophyFloat 3s ease-in-out infinite,trophySpin 8s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,212,0,.65))}
+@keyframes trophyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes trophySpin{0%,100%{transform:rotateY(0deg) translateY(0)}40%{transform:rotateY(180deg) translateY(-8px)}50%{transform:rotateY(180deg) translateY(-10px)}90%{transform:rotateY(360deg) translateY(0)}}
+/* Étoiles scintillantes hero */
+.hero-stars{position:absolute;inset:0;pointer-events:none;z-index:1}
+.hstar{position:absolute;width:3px;height:3px;background:var(--yellow);border-radius:50%;animation:starBlink ease-in-out infinite}
+@keyframes starBlink{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+/* Bandeau couleurs arc-en-ciel discret en bas du hero */
+.hero-rainbow{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#FF4444,#FF8C00,#FFD400,#00FF88,#00B7FF,#A855F7,#FF69B4);opacity:.55;z-index:3}
+</style>
+</head>
+<body>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━ TOPBAR -->
+<nav class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="tb-logo" href="#" onclick="showPage('accueil');return false">
+      <span class="lmk">MK</span><span class="lw">W</span>
+      <span class="ltag">TOURNAMENT</span>
+    </a>
+    <div class="tb-tabs" id="tbTabs">
+      <button class="tb-tab active" data-page="accueil">🏠 Accueil</button>
+      <button class="tb-tab" data-page="format">📋 Format</button>
+      <button class="tb-tab" data-page="classement">🏆 Classement</button>
+      <button class="tb-tab" data-page="inscription">✍️ Inscription</button>
+      <button class="tb-tab" data-page="faq">❓ FAQ</button>
+    </div>
+    <a href="https://discord.gg/Kas2f9JzjG" target="_blank" class="tb-discord">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      Discord
+    </a>
+    <button class="tb-burger" id="tbBurger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: ACCUEIL -->
+<div class="tab-page active" id="page-accueil">
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="circuitCanvas"></canvas>
+    <div class="hero-stars" id="heroStars"></div>
+    <div class="kart-lane" aria-hidden="true">
+      <div class="kart kart1">🏎️</div>
+      <div class="kart kart2">🏎️</div>
+      <div class="kart kart3">🏎️</div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-rainbow"></div>
+    <div class="hero-content">
+      <div class="trophy-wrap reveal" style="margin-bottom:8px"><div class="trophy-anim">🏆</div></div>
+      <div class="hero-badge reveal">🏁 COMMUNITY TOURNAMENT</div>
+      <h1 class="hero-title reveal">
+        <span class="ht-mk">Mario Kart</span>
+        <span class="ht-world">World</span>
+      </h1>
+      <div class="hero-date reveal">
+        <span class="hd-day">Samedi 27 Juin</span>
+        <span class="hd-sep">·</span>
+        <span class="hd-time">14h00 → ~21h30–22h00</span>
+      </div>
+      <div class="hero-pills reveal">
+        <div class="hpill"><span class="hpill-ico">👥</span><span><strong>24</strong> joueurs max</span></div>
+        <div class="hpill"><span class="hpill-ico">⏱</span><span><strong>~7h</strong> de tournoi</span></div>
+        <div class="hpill"><span class="hpill-ico">🔟</span><span><strong>10</strong> Shuffles</span></div>
+        <div class="hpill"><span class="hpill-ico">💰</span><span>Cashprize</span></div>
+        <div class="hpill"><span class="hpill-ico">🎮</span><span>Switch 2 requis</span></div>
+      </div>
+      <div class="hero-btns reveal">
+        <a href="https://discord.gg/Kas2f9JzjG" target="_blank" class="hbtn hbtn-discord">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          Rejoindre Discord
+        </a>
+        <button class="hbtn hbtn-primary" onclick="showPage('inscription')">🚀 S'inscrire</button>
+        <button class="hbtn hbtn-ghost" onclick="showPage('format')">Voir le format ↓</button>
+      </div>
+    </div>
+    <div class="scroll-ind"><span>Scroll</span><div class="scroll-arr"></div></div>
+  </section>
+
+  <!-- PRINCIPE -->
+  <section class="section" id="tournoi">
+    <div class="container">
+      <div class="sec-head reveal"><span class="eyebrow">Le Tournoi</span>
+        <h2>Un format unique basé sur<br/><span class="gt">la polyvalence</span></h2>
+        <p class="sec-sub">Pas de spécialiste, pas de favori évident. Maîtrise tous les modes ou rentre chez toi.</p>
+      </div>
+      <div class="feat-grid reveal">
+        <div class="feat-card"><div class="feat-ico">🎯</div><h3>Système de Shuffles</h3><p>10 épreuves, chacune avec son propre format. Pas deux fois la même chose.</p></div>
+        <div class="feat-card"><div class="feat-ico">🏁</div><h3>Grand Prix</h3><p>150cc, IA difficile, tous objets. 4 ou 8 courses selon le Shuffle.</p></div>
+        <div class="feat-card"><div class="feat-ico">🔥</div><h3>Survie</h3><p>Le dernier éliminé à chaque course. Pas de repick en Compétitif.</p></div>
+        <div class="feat-card"><div class="feat-ico">🎈</div><h3>Batailles</h3><p>Ballons, Pièces, Bob-omb. Arène, 3 manches de 3 min.</p></div>
+        <div class="feat-card"><div class="feat-ico">🤝</div><h3>Team Event</h3><p>Équipes par seeding. Bonus classement pour les meilleures.</p></div>
+        <div class="feat-card feat-accent"><div class="feat-ico">🏆</div><h3>Lounge Event</h3><p>12 joueurs, 12 courses, pas d'intermissions. Coefficient spécifique.</p></div>
+      </div>
+      <div class="info-banner reveal">
+        <div class="ib-ico">⚠️</div>
+        <p>Merci d'être <strong>disponible sur toute la durée</strong> (14h00 → ~21h30–22h00). Les horaires peuvent varier — ils sont prévus larges, mais plusieurs facteurs peuvent faire avancer ou reculer la fin. Toutes les annonces sur <strong>discord.gg/Kas2f9JzjG</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODES -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="sec-head reveal"><span class="eyebrow">Modes de jeu</span><h2>Six arènes,<br/><span class="gt">une seule couronne</span></h2></div>
+      <div class="modes-grid reveal">
+        <div class="mode-card" style="--mc:#00B7FF"><div class="mode-glow"></div><div class="mode-ico">🏁</div><h3>Grand Prix</h3><p>150cc, IA difficile, tous objets. 4 courses en Shuffle normal, 8 en Compétitif A. Le format central du tournoi.</p><span class="mode-tag">Course</span></div>
+        <div class="mode-card" style="--mc:#FF4444"><div class="mode-glow"></div><div class="mode-ico">🔥</div><h3>Survie</h3><p>Le dernier à l'arrivée est éliminé à chaque course. Pas de repick en Compétitif. Gestion du risque cruciale.</p><span class="mode-tag">Élimination</span></div>
+        <div class="mode-card" style="--mc:#FF69B4"><div class="mode-glow"></div><div class="mode-ico">🎈</div><h3>Ballons</h3><p>Arène, 3 manches de 3 min, IA difficile. Éclate les adversaires, préserve tes ballons.</p><span class="mode-tag">Bataille</span></div>
+        <div class="mode-card" style="--mc:#FFD400"><div class="mode-glow"></div><div class="mode-ico">🪙</div><h3>Pièces</h3><p>Collecte le maximum de pièces en arène. Vol, prise, chaos total. Chaque pièce compte.</p><span class="mode-tag">Bataille</span></div>
+        <div class="mode-card" style="--mc:#FF8C00"><div class="mode-glow"></div><div class="mode-ico">💣</div><h3>Bob-omb</h3><p>Fais exploser tes adversaires. Précision et timing dans l'arène.</p><span class="mode-tag">Bataille</span></div>
+        <div class="mode-card" style="--mc:#00FF88"><div class="mode-glow"></div><div class="mode-ico">🤝</div><h3>Team Event</h3><p>Équipes créées par seeding. 2v2 ou 3v3, 4 courses. Bonus classement pour les meilleures équipes.</p><span class="mode-tag">Équipe</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCORING -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal"><span class="eyebrow">Système de points</span><h2>Classement par <span class="gt">moyennes</span></h2></div>
+      <div class="scoring-grid reveal">
+        <div>
+          <div class="score-box score-box-accent" style="margin-bottom:20px">
+            <div class="sb-title">Score Shuffle = Moyenne de tes places dans ce Shuffle</div>
+            <div class="sb-sub">Le <strong>Total</strong> = somme des scores Shuffle. Le plus <strong>faible</strong> gagne 🏆</div>
+          </div>
+          <div class="score-box" style="margin-bottom:16px">
+            <div class="sb-label">Exemple 1 — 3 modes</div>
+            <div class="calc-rows">
+              <div class="calc-row"><span class="cr-mode">🏁 GP</span><span class="cr-place">2<sup>e</sup></span><span class="cr-arr">→</span><span class="cr-score c-y">2</span></div>
+              <div class="calc-row"><span class="cr-mode">🔥 Survie</span><span class="cr-place">10<sup>e</sup></span><span class="cr-arr">→</span><span class="cr-score c-r">10</span></div>
+              <div class="calc-row"><span class="cr-mode">🎈 Ballons</span><span class="cr-place">1<sup>er</sup></span><span class="cr-arr">→</span><span class="cr-score c-g">1</span></div>
+            </div>
+            <div class="calc-result"><span class="cr-f">(2+10+1) ÷ 3</span><span class="cr-eq">=</span><span class="cr-v">4,33</span></div>
+          </div>
+          <div class="score-box">
+            <div class="sb-label">Exemple 2 — 2 modes</div>
+            <div class="calc-rows">
+              <div class="calc-row"><span class="cr-mode">🏁 GP</span><span class="cr-place">8<sup>e</sup></span><span class="cr-arr">→</span><span class="cr-score c-r">8</span></div>
+              <div class="calc-row"><span class="cr-mode">🔥 Survie</span><span class="cr-place">3<sup>e</sup></span><span class="cr-arr">→</span><span class="cr-score c-g">3</span></div>
+            </div>
+            <div class="calc-result"><span class="cr-f">(8+3) ÷ 2</span><span class="cr-eq">=</span><span class="cr-v">5,50</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="score-box">
+            <div class="sb-label">Classement général — Cumul des 10 Shuffles</div>
+            <div class="sg-rows">
+              <div class="sg-row"><span class="sg-name">Shuffle 1</span><span class="sg-score">4,33</span></div>
+              <div class="sg-row"><span class="sg-name">Shuffle 2</span><span class="sg-score">6,50</span></div>
+              <div class="sg-row"><span class="sg-name">Compétitif A</span><span class="sg-score">3,00</span></div>
+              <div class="sg-row"><span class="sg-name">Shuffle 3</span><span class="sg-score">2,67</span></div>
+              <div class="sg-row"><span class="sg-name">… 6 autres Shuffles</span><span class="sg-score">…</span></div>
+              <div class="sg-row" style="border-top:1px solid rgba(255,255,255,.08);padding-top:10px;margin-top:4px"><span class="sg-name" style="color:rgba(255,255,255,.6)">4,33 + 6,50 + 3,00 + 2,67 + …</span><span class="sg-score" style="color:var(--yellow)">= Σ</span></div>
+            </div>
+            <div class="sg-total"><span class="sg-tl">Total = Σ scores Shuffles</span><span class="sg-tv">Le plus bas gagne 🏆</span></div>
+          </div>
+          <div class="podium-area reveal">
+            <div class="podium">
+              <div class="pp pp-2nd"><div class="pp-bar"></div><div class="pp-rank">2</div><div class="pp-lbl">🥈</div></div>
+              <div class="pp pp-1st"><div class="pp-bar"></div><div class="pp-rank">1</div><div class="pp-lbl">🥇</div></div>
+              <div class="pp pp-3rd"><div class="pp-bar"></div><div class="pp-rank">3</div><div class="pp-lbl">🥉</div></div>
+            </div>
+            <div class="podium-note">Score le plus bas = meilleur classement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASHPRIZE TEASER -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="sec-head reveal"><span class="eyebrow">Cashprize</span><h2>💰 La mise en jeu</h2><p class="sec-sub">Le prize pool évolue avec le nombre de participants. Montant final annoncé à la clôture des inscriptions.</p></div>
+      <div class="cp-wrap reveal">
+        <div class="cp-box">
+          <div class="cp-label">Prize Pool</div>
+          <div class="cp-amount"><span id="cpAmount">???</span><span class="cp-cur">€</span></div>
+          <div class="cp-note">Montant évolutif selon les participants</div>
+        </div>
+        <div class="cp-podium">
+          <div class="cpod cpod-2nd"><div class="cpod-bar"></div><div class="cpod-pct">~30%</div><div class="cpod-rank">🥈 2<sup>e</sup></div></div>
+          <div class="cpod cpod-1st"><div class="cpod-bar"></div><div class="cpod-pct">~50%</div><div class="cpod-rank">🥇 1<sup>er</sup></div></div>
+          <div class="cpod cpod-3rd"><div class="cpod-bar"></div><div class="cpod-pct">~20%</div><div class="cpod-rank">🥉 3<sup>e</sup></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-accueil -->
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: FORMAT -->
+<div class="tab-page" id="page-format">
+  <div style="padding-top:64px">
+
+  <!-- SHUFFLES -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal"><span class="eyebrow">Format officiel</span><h2>Les <span class="gt">10 Shuffles</span></h2><p class="sec-sub">Chaque Shuffle mélange les modes. Aucune spécialité ne suffit.</p></div>
+      <div class="shuffles-grid reveal">
+        <div class="sc cs"><div class="sc-num">Shuffle 1</div><div class="sc-modes"><span>🏁 GP — 4 courses</span><span>🔥 1 Survie</span><span>🎈 3 Ballons</span></div><div class="sc-dur">~39 min</div><div class="sc-obj">Premier grand mélange</div></div>
+        <div class="sc cs"><div class="sc-num">Shuffle 2</div><div class="sc-modes"><span>🏁 GP — 4 courses</span><span>🔥 1 Survie</span></div><div class="sc-dur">~30 min</div><div class="sc-obj">Régularité pure</div></div>
+        <div class="sc cc"><div class="sc-num">Compétitif A</div><div class="sc-modes"><span>🏁 GP — 8 courses</span><span>🔥 1 Survie</span></div><div class="sc-dur">~45 min</div><div class="sc-obj">Performance longue durée</div></div>
+        <div class="sc cs"><div class="sc-num">Shuffle 3</div><div class="sc-modes"><span>🏁 GP — 4 courses</span><span>🔥 1 Survie</span><span>🎈 3 Ballons</span></div><div class="sc-dur">~39 min</div><div class="sc-obj">Retour à la polyvalence</div></div>
+        <div class="sc ct"><div class="sc-num">Team Event</div><div class="sc-modes"><span>🤝 Seeding</span><span>2v2 ou 3v3</span><span>🏁 4 courses</span></div><div class="sc-dur">~20 min</div><div class="sc-obj">Bonus classement</div></div>
+        <div class="sc cc"><div class="sc-num">Compétitif B</div><div class="sc-modes"><span>🔥 3 Survies</span></div><div class="sc-dur">~35 min</div><div class="sc-obj">Gestion du risque</div></div>
+        <div class="sc cs"><div class="sc-num">Shuffle 4</div><div class="sc-modes"><span>🏁 GP — 4 courses</span><span>🔥 1 Survie</span></div><div class="sc-dur">~30 min</div><div class="sc-obj">Format classique</div></div>
+        <div class="sc cc"><div class="sc-num">Compétitif C</div><div class="sc-modes"><span>🎈 3 Ballons</span><span>🪙 2 Pièces</span><span>💣 1 Bob-omb</span></div><div class="sc-dur">~30 min</div><div class="sc-obj">Polyvalence combat</div></div>
+        <div class="sc cl"><div class="sc-num">Compétitif D — Lounge</div><div class="sc-modes"><span>🏆 12 joueurs/room</span><span>🏁 12 courses</span><span>⛔ Pas d'intermissions</span><span>✖ Coefficient</span></div><div class="sc-dur">~50 min</div><div class="sc-obj">Format lounge officiel</div></div>
+        <div class="sc cf"><div class="sc-num">Shuffle 5 — Grande Finale</div><div class="sc-modes"><span>🏁 GP — 4 courses</span><span>🔥 1 Survie</span><span>🎈 3 Ballons</span></div><div class="sc-dur">~39 min</div><div class="sc-obj">Dernière chance !</div></div>
+      </div>
+      <div class="shuffle-legend reveal">
+        <span class="leg cs">Shuffles</span><span class="leg cc">Compétitif</span><span class="leg ct">Team</span><span class="leg cl">Lounge</span><span class="leg cf">Finale</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="sec-head reveal"><span class="eyebrow">Programme</span><h2>La journée <span class="gt">heure par heure</span></h2><p class="sec-sub">Horaires indicatifs — peuvent varier selon l'avancée du tournoi.</p></div>
+      <div class="tl-outer">
+        <div class="tl-item"><div class="tl-time">14:00</div><div class="tl-dot"></div><div class="tl-card"><div class="tl-head"><span class="tl-title">🔹 Shuffle 1</span><span class="tl-dur">~39 min</span></div><div class="tl-tags"><span class="tl-tag">🏁 GP 4 courses</span><span class="tl-tag">🔥 1 Survie</span><span class="tl-tag">🎈 3 Ballons</span></div><div class="tl-obj">Premier grand mélange des modes</div></div></div>
+        <div class="tl-item tl-pause-row"><div class="tl-time"></div><div class="tl-dot d-p"></div><div class="tl-card tc-p"><span style="font-size:.74rem">⏸ Pause 5 min</span></div></div>
+        <div class="tl-item"><div class="tl-time">14:44</div><div class="tl-dot"></div><div class="tl-card"><div class="tl-head"><span class="tl-title">🔹 Shuffle 2</span><span class="tl-dur">~30 min</span></div><div class="tl-tags"><span class="tl-tag">🏁 GP 4 courses</span><span class="tl-tag">🔥 1 Survie</span></div><div class="tl-obj">Régularité pure</div></div></div>
+        <div class="tl-item tl-pause-row"><div class="tl-time"></div><div class="tl-dot d-p"></div><div class="tl-card tc-p"><span style="font-size:.74rem">⏸ Pause 5 min</span></div></div>
+        <div class="tl-item"><div class="tl-time">15:19</div><div class="tl-dot d-c"></div><div class="tl-card tc-c"><div class="tl-head"><span class="tl-title">⚡ Compétitif A</span><span class="tl-dur">~45 min</span></div><div class="tl-tags"><span class="tl-tag">🏁 GP 8 courses</span><span class="tl-tag">🔥 1 Survie</span></div><div class="tl-obj">Performance longue durée</div></div></div>
+        <div class="tl-item tl-pause-row"><div class="tl-time"></div><div class="tl-dot d-p"></div><div class="tl-card tc-p"><span style="font-size:.74rem">⏸ Pause 5 min</span></div></div>
+        <div class="tl-item"><div class="tl-time">16:09</div><div class="tl-dot"></div><div class="tl-card"><div class="tl-head"><span class="tl-title">🔹 Shuffle 3</span><span class="tl-dur">~39 min</span></div><div class="tl-tags"><span class="tl-tag">🏁 GP 4 courses</span><span class="tl-tag">🔥 1 Survie</span><span class="tl-tag">🎈 3 Ballons</span></div><div class="tl-obj">Retour au format polyvalence</div></div></div>
+        <div class="tl-item tl-pause-row"><div class="tl-time"></div><div class="tl-dot d-p"></div><div class="tl-card tc-p"><span style="font-size:.74rem">⏸ Pause 5 min</span></div></div>
+        <div class="tl-item"><div class="tl-time">16:53</div><div class="tl-dot d-t"></div><div class="tl-card tc-t"><div class="tl-head"><span class="tl-title">🤝 Team Event</span><span class="tl-dur">~20 min</span></div><div class="tl-tags"><span class="tl-tag">2v2 ou 3v3</span><span class="tl-tag">🏁 4 courses</span><span class="tl-tag">Seeding</span></div><div class="tl-note">Bonus classement pour les meilleures équipes</div></div></div>
+        <div class="tl-item tl-pause-row"><div class="tl-time">~17:15</div><div class="tl-dot d-p"></div><div class="tl-card tc-p"><span style="font-size:.78rem">🍽️ Pause goûter — 30 à 35 min</span></div></div>
+        <div class="tl-item"><div class="tl-time">17:50</div><div class="tl-dot d-c"></div><div class="tl-card tc-c"><div class="tl-head"><span class="tl-title">⚡ Compétitif B</span><span class="tl-dur">~35 min</span></div><div class="tl-tags"><span class="tl-tag">🔥 3 Survies</span></div><div class="tl-obj">Gestion du risque maximale</div></div></div>
+        <div class="tl-item tl-pause-row"><div class="tl-time"></div><div class="tl-dot d-p"></div><div class="tl-card tc-p"><span style="font-size:.74rem">⏸ Pause 5 min</span></div></div>
+        <div class="tl-item"><div class="tl-time">18:30</div><div class="tl-dot"></div><div class="tl-card"><div class="tl-head"><span class="tl-title">🔹 Shuffle 4</span><span class="tl-dur">~30 min</span></div><div class="tl-tags"><span class="tl-tag">🏁 GP 4 courses</span><span class="tl-tag">🔥 1 Survie</span></div><div class="tl-obj">Format classique</div></div></div>
+        <div class="tl-item tl-pause-row"><div class="tl-time"></div><div class="tl-dot d-p"></div><div class="tl-card tc-p"><span style="font-size:.74rem">⏸ Pause 5 min</span></div></div>
+        <div class="tl-item"><div class="tl-time">19:05</div><div class="tl-dot d-c"></div><div class="tl-card tc-c"><div class="tl-head"><span class="tl-title">⚡ Compétitif C</span><span class="tl-dur">~30 min</span></div><div class="tl-tags"><span class="tl-tag">🎈 3 Ballons</span><span class="tl-tag">🪙 2 Pièces</span><span class="tl-tag">💣 1 Bob-omb</span></div><div class="tl-obj">Polyvalence combat</div></div></div>
+        <div class="tl-item tl-pause-row"><div class="tl-time"></div><div class="tl-dot d-p"></div><div class="tl-card tc-p"><span style="font-size:.74rem">⏸ Pause 5 min</span></div></div>
+        <div class="tl-item"><div class="tl-time">19:40</div><div class="tl-dot d-l"></div><div class="tl-card tc-l"><div class="tl-head"><span class="tl-title">🏆 Compétitif D — Lounge</span><span class="tl-dur">~50 min</span></div><div class="tl-tags"><span class="tl-tag">12 joueurs/room</span><span class="tl-tag">🏁 12 courses</span><span class="tl-tag">⛔ Pas d'intermissions</span></div><div class="tl-note">Coefficient spécifique appliqué</div></div></div>
+        <div class="tl-item tl-pause-row"><div class="tl-time"></div><div class="tl-dot d-p"></div><div class="tl-card tc-p"><span style="font-size:.74rem">⏸ Pause 5 min</span></div></div>
+        <div class="tl-item"><div class="tl-time">20:35</div><div class="tl-dot d-f"></div><div class="tl-card tc-f"><div class="tl-head"><span class="tl-title">🔹 Shuffle 5 — Grande Finale</span><span class="tl-dur">~39 min</span></div><div class="tl-tags"><span class="tl-tag">🏁 GP 4 courses</span><span class="tl-tag">🔥 1 Survie</span><span class="tl-tag">🎈 3 Ballons</span></div><div class="tl-obj">Dernière chance de retourner le classement !</div></div></div>
+        <div class="tl-item"><div class="tl-time">~21:15<br/>21:45</div><div class="tl-dot d-end"></div><div class="tl-card tc-end"><div class="tl-head"><span class="tl-title">🎉 Classement final & Remise des prix</span></div><div class="tl-tags"><span class="tl-tag">🏆 Podium</span><span class="tl-tag">💰 Cashprize</span><span class="tl-tag">🎊 GG WP</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÈGLES -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal"><span class="eyebrow">Règles</span><h2>Le règlement <span class="gt">complet</span></h2></div>
+      <div class="rules-grid reveal">
+        <div class="rule-card"><div class="rule-ico">🏁</div><h3>Grand Prix</h3><ul><li>150cc</li><li>IA difficile</li><li>Tous objets activés</li><li>Intermissions autorisées</li><li>Pas de repick</li><li>4 courses (normal) / 8 (Compétitif A)</li></ul></div>
+        <div class="rule-card"><div class="rule-ico">🔥</div><h3>Survie</h3><ul><li>150cc</li><li>IA difficile</li><li>Pas de repick en Compétitif</li><li>Le dernier éliminé à chaque course</li><li>3 Survies en Compétitif B</li></ul></div>
+        <div class="rule-card"><div class="rule-ico">🎈</div><h3>Batailles</h3><ul><li>3 manches par mode</li><li>3 minutes par manche</li><li>IA difficile</li><li>Pas de repick</li><li>Modes : Ballons, Pièces, Bob-omb</li></ul></div>
+        <div class="rule-card"><div class="rule-ico">🤝</div><h3>Team Event</h3><ul><li>Équipes par seeding</li><li>2v2 ou 3v3 selon participants</li><li>4 courses</li><li>Bonus pour les meilleures équipes</li></ul></div>
+        <div class="rule-card"><div class="rule-ico">🏆</div><h3>Lounge Event</h3><ul><li>12 joueurs par room</li><li>12 courses</li><li>Intermissions interdites</li><li>Coefficient spécifique</li><li>Format lounge officiel</li></ul></div>
+        <div class="rule-card"><div class="rule-ico">📋</div><h3>Règles générales</h3><ul><li>Switch 2 obligatoire</li><li>Mario Kart World requis</li><li>Présent toute la durée</li><li>Sur le Discord officiel</li><li>Respect des orgas et participants</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</div><!-- /page-format -->
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: CLASSEMENT -->
+<div class="tab-page" id="page-classement">
+  <div class="rank-hero" style="padding-top:110px">
+    <div class="container">
+      <div class="rank-live-badge"><span class="live-dot"></span>CLASSEMENT EN DIRECT</div>
+      <h1>Classement <span class="gt">Général</span></h1>
+      <p>Mis à jour en temps réel · Score = somme des moyennes Shuffle · Le plus bas gagne</p>
+    </div>
+  </div>
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="rank-toolbar">
+        <div class="rank-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="rankSearch" placeholder="Rechercher un joueur…" oninput="filterRanking()"/>
+        </div>
+        <button class="rank-sync-btn" id="adminBtn" onclick="toggleAdminPanel()" style="background:rgba(255,212,0,.1);border-color:rgba(255,212,0,.3);color:var(--yellow)">
+          ✏️ Modifier le classement
+        </button>
+      </div>
+
+      <!-- PANNEAU ADMIN -->
+      <div id="adminPanel" style="display:none;background:var(--card2);border:1px solid rgba(255,212,0,.25);border-radius:var(--r);padding:28px;margin-bottom:24px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+          <div>
+            <div style="font-family:var(--ft);font-size:.85rem;font-weight:700;color:var(--yellow);margin-bottom:4px">✏️ Saisie manuelle du classement</div>
+            <div style="font-size:.76rem;color:rgba(255,255,255,.4)">24 slots disponibles — laisse vide pour un slot inoccupé</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button onclick="clearAllSlots()" style="background:rgba(255,68,68,.1);border:1px solid rgba(255,68,68,.3);border-radius:8px;padding:8px 14px;color:var(--red);font-family:var(--ft);font-size:.62rem;letter-spacing:.06em;cursor:pointer">🗑 Effacer tout</button>
+            <button onclick="applyManualData()" style="background:linear-gradient(135deg,var(--blue),#005FCC);border:none;border-radius:8px;padding:8px 18px;color:var(--white);font-family:var(--ft);font-size:.7rem;font-weight:700;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 16px rgba(0,183,255,.3)">✅ Appliquer</button>
+          </div>
+        </div>
+        <div id="adminSlots" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;max-height:520px;overflow-y:auto;padding-right:4px"></div>
+      </div>
+      <div class="rt-wrap" id="rankTable">
+        <div class="rt-head">
+          <span>Rang</span><span>Joueur</span>
+          <span title="Shuffle 1">S1</span><span title="Shuffle 2">S2</span><span title="Compétitif A">CA</span><span title="Shuffle 3">S3</span><span title="Team Event">TE</span>
+          <span title="Compétitif B">CB</span><span title="Shuffle 4">S4</span><span title="Compétitif C">CC</span><span title="Compétitif D Lounge">CD</span><span title="Shuffle 5 Finale">S5</span>
+          <span title="Somme des moyennes de chaque Shuffle">Total (Σ)</span>
+        </div>
+        <div class="rt-empty" id="rankEmpty">
+          <span class="re-ico">🏁</span>
+          <p>Aucun joueur dans le classement</p>
+          <small>Clique sur <strong style="color:var(--yellow)">Modifier le classement</strong> pour saisir les joueurs et scores</small>
+        </div>
+      </div>
+      <!-- PODIUM TOP 3 -->
+      <div id="rankPodium" style="display:none;margin:40px 0 0">
+        <div style="text-align:center;margin-bottom:24px">
+          <span class="eyebrow">Top 3</span>
+          <h3 style="font-family:var(--ft);font-size:1.2rem;font-weight:900">Podium</h3>
+        </div>
+        <div style="display:flex;align-items:flex-end;justify-content:center;gap:16px;max-width:500px;margin:0 auto">
+          <div class="podium-slot" id="podSlot2" style="flex:1;text-align:center">
+            <div class="pod-avatar" id="podAv2">2</div>
+            <div class="pod-name" id="podName2">—</div>
+            <div class="pod-score" id="podScore2">—</div>
+            <div class="pod-bar" style="height:90px;background:linear-gradient(to top,rgba(192,192,192,.5),rgba(192,192,192,.08));border-radius:8px 8px 0 0;margin-top:10px"></div>
+            <div style="font-size:1.6rem">🥈</div>
+          </div>
+          <div class="podium-slot" id="podSlot1" style="flex:1;text-align:center">
+            <div class="pod-avatar pod-avatar-gold" id="podAv1">1</div>
+            <div class="pod-name" id="podName1">—</div>
+            <div class="pod-score" id="podScore1">—</div>
+            <div class="pod-bar" style="height:130px;background:linear-gradient(to top,var(--yellow),rgba(255,212,0,.1));border-radius:8px 8px 0 0;margin-top:10px;box-shadow:0 0 24px rgba(255,212,0,.3)"></div>
+            <div style="font-size:2rem">🥇</div>
+          </div>
+          <div class="podium-slot" id="podSlot3" style="flex:1;text-align:center">
+            <div class="pod-avatar" id="podAv3">3</div>
+            <div class="pod-name" id="podName3">—</div>
+            <div class="pod-score" id="podScore3">—</div>
+            <div class="pod-bar" style="height:65px;background:linear-gradient(to top,rgba(205,127,50,.5),rgba(205,127,50,.08));border-radius:8px 8px 0 0;margin-top:10px"></div>
+            <div style="font-size:1.4rem">🥉</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rank-gs-info" id="rankGsInfo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <span id="rankGsText">Classement mis à jour manuellement · Cliquez sur <strong style="color:var(--yellow)">Modifier le classement</strong> pour saisir les scores</span>
+      </div>
+      <div class="rank-stats-grid reveal" id="rankStatsGrid">
+        <div class="rank-stat-card"><span class="rsc-val" id="rstPlayers">—</span><span class="rsc-lbl">Joueurs inscrits</span></div>
+        <div class="rank-stat-card"><span class="rsc-val" id="rstShuffles">0/10</span><span class="rsc-lbl">Shuffles joués</span></div>
+        <div class="rank-stat-card"><span class="rsc-val" id="rstLeader">—</span><span class="rsc-lbl">Leader actuel</span></div>
+        <div class="rank-stat-card"><span class="rsc-val" id="rstBest">—</span><span class="rsc-lbl">Meilleur total (↓)</span></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-classement -->
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: INSCRIPTION -->
+<div class="tab-page" id="page-inscription">
+  <div class="ins-hero">
+    <div class="container">
+      <span class="eyebrow">Inscription</span>
+      <h1>Rejoins le tournoi</h1>
+      <p class="sec-sub">Remplis le formulaire pour t'inscrire — 24 places max · Samedi 27 Juin</p>
+    </div>
+  </div>
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="ins-grid">
+        <div class="ins-main">
+          <div class="ins-card" style="padding:0;overflow:hidden">
+            <div style="padding:22px 28px 16px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:12px">
+              <div style="width:36px;height:36px;background:linear-gradient(135deg,#4285F4,#34A853);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <div>
+                <div style="font-family:var(--ft);font-size:.82rem;font-weight:700">Formulaire d'inscription</div>
+                <div style="font-size:.74rem;color:rgba(255,255,255,.4)">Google Forms · Réponds à toutes les questions</div>
+              </div>
+              <a href="https://forms.gle/dtoP69f66Ugi4vpn9" target="_blank" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(66,133,244,.15);border:1px solid rgba(66,133,244,.3);border-radius:8px;padding:7px 14px;color:#4285F4;font-family:var(--ft);font-size:.62rem;font-weight:700;letter-spacing:.06em;transition:all var(--tr);flex-shrink:0" onmouseover="this.style.background='rgba(66,133,244,.25)'" onmouseout="this.style.background='rgba(66,133,244,.15)'">
+                ↗ Ouvrir
+              </a>
+            </div>
+            <iframe
+              src="https://docs.google.com/forms/d/e/1FAIpQLSexs1k0fZWxmqZV_3jTiW6nCEQFZSFBs40Nb63mCL2EjxYVhA/viewform?embedded=true"
+              width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0"
+              style="display:block;background:transparent;border:none"
+              loading="lazy">
+              Chargement du formulaire…
+            </iframe>
+          </div>
+        </div>
+
+        <div class="ins-sidebar">
+          <div class="ins-info-card">
+            <div class="iic-title">✅ Prérequis</div>
+            <ul class="ins-checklist" style="margin-top:6px">
+              <li><span>🎮</span><span>Switch 2 obligatoire</span></li>
+              <li><span>🏁</span><span>Mario Kart World requis</span></li>
+              <li><span>📅</span><span>Disponible le 27 Juin (14h→~22h)</span></li>
+              <li><span>💬</span><span>Membre du serveur Discord</span></li>
+            </ul>
+          </div>
+          <!-- RÈGLEMENT OFFICIEL -->
+          <div class="ins-info-card" style="border-color:rgba(255,212,0,.18);background:linear-gradient(135deg,rgba(255,212,0,.05),var(--card))">
+            <div class="iic-title" style="color:var(--yellow)">📋 Règlement officiel</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:14px;line-height:1.6">Lis le règlement complet avant de t'inscrire. En t'inscrivant tu acceptes toutes les règles du tournoi.</div>
+            <a id="reglementBtn" href="LIEN_REGLEMENT_ICI" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--yellow),var(--orange));color:#000;font-family:var(--ft);font-size:.68rem;font-weight:700;letter-spacing:.06em;padding:10px 18px;border-radius:8px;transition:all var(--tr);text-decoration:none">
+              📄 Lire le règlement
+            </a>
+          </div>
+          <div class="ins-discord-block">
+            <div class="idb-title">Discord officiel</div>
+            <div class="idb-text">Toutes les annonces, rooms, résultats et informations seront centralisés sur le Discord. Présence obligatoire tout au long du tournoi.</div>
+            <a href="https://discord.gg/Kas2f9JzjG" target="_blank" class="idb-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+              discord.gg/Kas2f9JzjG
+            </a>
+          </div>
+          <div class="ins-info-card">
+            <div class="iic-title">📅 Informations</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+              <div style="display:flex;justify-content:space-between;font-size:.82rem"><span style="color:rgba(255,255,255,.45)">Date</span><span style="font-family:var(--ft);font-size:.75rem;color:var(--yellow)">Samedi 27 Juin</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem"><span style="color:rgba(255,255,255,.45)">Début</span><span style="font-family:var(--ft);font-size:.75rem">14h00</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem"><span style="color:rgba(255,255,255,.45)">Fin estimée</span><span style="font-family:var(--ft);font-size:.75rem">~21h30–22h00</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem"><span style="color:rgba(255,255,255,.45)">Durée</span><span style="font-family:var(--ft);font-size:.75rem">~7h</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem"><span style="color:rgba(255,255,255,.45)">Places</span><span style="font-family:var(--ft);font-size:.75rem;color:var(--green)">24 max</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-inscription -->
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: FAQ -->
+<div class="tab-page" id="page-faq">
+  <div style="padding-top:110px">
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2>Questions <span class="gt">fréquentes</span></h2></div>
+      <div class="faq-list reveal">
+        <div class="faq-item"><button class="faq-q"><span>Une Switch 2 est-elle obligatoire ?</span><span class="faq-chev">▼</span></button><div class="faq-a"><p>Oui. Mario Kart World est un <strong>exclusif Switch 2</strong>. Tu dois posséder une Switch 2 pour participer.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Mario Kart World est-il obligatoire ?</span><span class="faq-chev">▼</span></button><div class="faq-a"><p>Oui, le jeu est requis. Assure-toi d'avoir la <strong>version à jour</strong> installée avant le tournoi.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Puis-je partir en cours de tournoi ?</span><span class="faq-chev">▼</span></button><div class="faq-a"><p>Il est fortement déconseillé de partir avant la fin. Les Shuffles sont conçus pour être joués intégralement pour préserver l'équité du classement. En cas d'imprévu, contacte les orgas sur Discord.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Combien de temps dure le tournoi ?</span><span class="faq-chev">▼</span></button><div class="faq-a"><p>Environ <strong>7h</strong>, de 14h00 à ~21h30–22h00. Une pause goûter de 30–35 min est prévue vers 17h15. Les horaires sont indicatifs.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Comment fonctionne le classement ?</span><span class="faq-chev">▼</span></button><div class="faq-a"><p>Ton score par Shuffle = <strong>moyenne de tes places</strong> sur les modes joués. Ces scores s'additionnent sur les 10 Shuffles. Le total le plus <strong>faible</strong> gagne. Ex : 2e+10e+1er = (2+10+1)÷3 = 4,33.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>C'est quoi le Lounge Event ?</span><span class="faq-chev">▼</span></button><div class="faq-a"><p>Format compétitif officiel à <strong>12 joueurs/room</strong>, 12 courses, sans intermissions. Coefficient spécifique appliqué. Le format le plus exigeant de la journée.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Comment fonctionne le Team Event ?</span><span class="faq-chev">▼</span></button><div class="faq-a"><p>Équipes par seeding, 2v2 ou 3v3 selon les participants, 4 courses. Les meilleures équipes reçoivent un <strong>bonus au classement général</strong>.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Le tournoi est-il en ligne ou en présentiel ?</span><span class="faq-chev">▼</span></button><div class="faq-a"><p>Le tournoi se déroule <strong>en ligne</strong>. Toutes les rooms, annonces et résultats sont communiqués via le <strong>Discord officiel</strong>. Ta présence sur Discord est obligatoire.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Comment s'inscrire ?</span><span class="faq-chev">▼</span></button><div class="faq-a"><p>Clique sur l'onglet <strong>Inscription</strong> et remplis le formulaire Google Forms. Tu dois être membre du serveur Discord avant de t'inscrire.</p></div></div>
+      </div>
+    </div>
+  </section>
+  </div>
+</div><!-- /page-faq -->
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━ FOOTER (shared) -->
+<footer class="footer" id="mainFooter">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo"><span class="lmk">MK</span><span class="lw">W</span><span>Community Tournament</span></div>
+      <div class="footer-links">
+        <button onclick="showPage('accueil')">Accueil</button>
+        <button onclick="showPage('format')">Format</button>
+        <button onclick="showPage('classement')">Classement</button>
+        <button onclick="showPage('inscription')">Inscription</button>
+        <button onclick="showPage('faq')">FAQ</button>
+      </div>
+      <div class="footer-copy">Samedi 27 Juin · 14h → ~22h<br/><small>discord.gg/Kas2f9JzjG · © Tanguy</small></div>
+    </div>
+    <div class="gg">🏁 Bonne chance à tous — May the best driver win 🏁</div>
+    <div class="gg" style="margin-top:10px;font-size:.62rem;opacity:.45">© 2025 Tanguy · MKW Community Tournament · Fan-made · Non officiel</div>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════════ */
+const STATE = {
+  discordUser: null,
+  registrations: JSON.parse(localStorage.getItem('mkw_registrations') || '[]'),
+  rankData: [],
+  currentPage: 'accueil'
+};
+
+/* ════════════════════════════════════════════════
+   PAGE NAVIGATION
+════════════════════════════════════════════════ */
+function showPage(page) {
+  document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tb-tab').forEach(t => t.classList.remove('active'));
+  const pageEl = document.getElementById('page-' + page);
+  const tabEl = document.querySelector(`[data-page="${page}"]`);
+  if (pageEl) pageEl.classList.add('active');
+  if (tabEl) tabEl.classList.add('active');
+  STATE.currentPage = page;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('tbTabs').classList.remove('open');
+  // Re-trigger reveals for the new page
+  setTimeout(checkReveals, 100);
+  if (page === 'inscription') updateSpots();
+}
+
+document.querySelectorAll('.tb-tab').forEach(tab => {
+  tab.addEventListener('click', () => showPage(tab.dataset.page));
+});
+
+const tbBurger = document.getElementById('tbBurger');
+const tbTabs = document.getElementById('tbTabs');
+tbBurger.addEventListener('click', () => tbTabs.classList.toggle('open'));
+
+/* ════════════════════════════════════════════════
+   SCROLL & NAVBAR
+════════════════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  document.getElementById('topbar').classList.toggle('scrolled', window.scrollY > 20);
+  checkReveals();
+  checkTimeline();
+});
+
+function checkReveals() {
+  document.querySelectorAll('.reveal:not(.vis)').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) el.classList.add('vis');
+  });
+}
+setTimeout(checkReveals, 200);
+
+/* ════════════════════════════════════════════════
+   CIRCUIT CANVAS
+════════════════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('circuitCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], lines = [], t = 0;
+  function resize() { W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; buildLines(); }
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random()*W; this.y = Math.random()*H;
+      this.vx = (Math.random()-.5)*.55; this.vy = (Math.random()-.5)*.55;
+      this.r = Math.random()*1.6+.3; this.a = Math.random()*.4+.08;
+      this.c = Math.random()>.5 ? '#00B7FF' : '#FFD400';
+    }
+    update() { this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>W||this.y<0||this.y>H) this.reset(); }
+    draw() { ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fillStyle=this.c; ctx.globalAlpha=this.a; ctx.fill(); ctx.globalAlpha=1; }
+  }
+  function buildLines() {
+    lines = [];
+    for(let i=0;i<12;i++) {
+      const pts=[]; let x=Math.random()*W, y=Math.random()*H;
+      for(let j=0;j<5;j++) {
+        x+=(Math.random()-.5)*W*.32; y+=(Math.random()-.5)*H*.32;
+        pts.push({x:Math.max(0,Math.min(W,x)),y:Math.max(0,Math.min(H,y))});
+      }
+      lines.push({pts,c:Math.random()>.5?'#00B7FF':'#FFD400',a:Math.random()*.09+.025,w:Math.random()*1.1+.3});
+    }
+  }
+  function drawLines() {
+    lines.forEach(l=>{ ctx.beginPath(); ctx.moveTo(l.pts[0].x,l.pts[0].y); l.pts.slice(1).forEach(p=>ctx.lineTo(p.x,p.y)); ctx.strokeStyle=l.c; ctx.globalAlpha=l.a; ctx.lineWidth=l.w; ctx.stroke(); ctx.globalAlpha=1; });
+  }
+  function tick() {
+    ctx.clearRect(0,0,W,H); t++;
+    if(t%400===0) buildLines();
+    drawLines(); particles.forEach(p=>{p.update();p.draw()});
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', resize);
+  resize(); particles=Array.from({length:100},()=>new Particle()); tick();
+})();
+
+/* ════════════════════════════════════════════════
+   TIMELINE STAGGER
+════════════════════════════════════════════════ */
+function checkTimeline() {
+  document.querySelectorAll('.tl-item:not(.tl-vis)').forEach((el, i) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 40) {
+      setTimeout(() => el.classList.add('tl-vis'), i * 30);
+    }
+  });
+}
+setTimeout(checkTimeline, 300);
+
+/* ════════════════════════════════════════════════
+   STAT COUNTER (Hero)
+════════════════════════════════════════════════ */
+function animCount(el, target, dur=1100) {
+  const s=performance.now();
+  (function upd(n){const t=Math.min((n-s)/dur,1);const e=1-Math.pow(1-t,3);el.textContent=Math.round(e*target);if(t<1)requestAnimationFrame(upd);})(performance.now());
+}
+const cntObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){const t=parseInt(e.target.dataset.count);if(!isNaN(t))animCount(e.target,t);cntObs.unobserve(e.target);}});
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cntObs.observe(el));
+
+/* ════════════════════════════════════════════════
+   FAQ
+════════════════════════════════════════════════ */
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.closest('.faq-item');
+    const was=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!was) item.classList.add('open');
+  });
+});
+
+/* ════════════════════════════════════════════════
+   CASHPRIZE ANIMATION
+════════════════════════════════════════════════ */
+const cpEl=document.getElementById('cpAmount');
+if(cpEl){
+  const m=['?','??','???','??'];let mi=0;
+  const cyc=setInterval(()=>{mi=(mi+1)%m.length;cpEl.textContent=m[mi];},750);
+  window.revealCashprize=function(amount){
+    clearInterval(cyc);
+    const s=performance.now();
+    (function upd(n){const t=Math.min((n-s)/1500,1);cpEl.textContent=Math.round((1-Math.pow(1-t,3))*amount);if(t<1)requestAnimationFrame(upd);else cpEl.textContent=amount;})(performance.now());
+  };
+}
+
+/* ════════════════════════════════════════════════
+   DISCORD OAUTH (simulation — à remplacer par vrai OAuth)
+════════════════════════════════════════════════ */
+function discordLogin() {
+  // === PRODUCTION ===
+  // Remplacer par le vrai flux OAuth2 Discord:
+  // const CLIENT_ID = 'TON_CLIENT_ID';
+  // const REDIRECT = encodeURIComponent(window.location.href);
+  // const SCOPES = 'identify%20guilds.members.read';
+  // window.location.href = `https://discord.com/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT}&response_type=token&scope=${SCOPES}`;
+
+  // === DÉMO (simulation) ===
+  // Simule un utilisateur Discord connecté
+  const demoUsers = [
+    {id:'123456789',username:'MarioKartFan',discriminator:'0',avatar:null,tag:'@MarioKartFan'},
+    {id:'987654321',username:'RainbowRider',discriminator:'0',avatar:null,tag:'@RainbowRider'},
+    {id:'555666777',username:'KartMaster64',discriminator:'0',avatar:null,tag:'@KartMaster64'},
+  ];
+  const user = demoUsers[Math.floor(Math.random()*demoUsers.length)];
+  STATE.discordUser = user;
+  showDiscordProfile(user);
+}
+
+function showDiscordProfile(user) {
+  document.getElementById('dpName').textContent = user.username;
+  document.getElementById('dpTag').textContent = user.tag;
+  document.getElementById('fDiscord').value = user.username + '#' + (user.discriminator || '0');
+  if (user.avatar) {
+    document.getElementById('dpAvatar').innerHTML = `<img src="https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png" alt="avatar"/>`;
+    document.getElementById('dpAvatar').className = 'dp-avatar';
+  }
+  document.getElementById('insStep1').style.display = 'none';
+  document.getElementById('insStep2').style.display = 'block';
+  // Check if already registered
+  const already = STATE.registrations.find(r => r.discordId === user.id);
+  if (already) {
+    document.getElementById('insStep2').style.display = 'none';
+    document.getElementById('insStep3').style.display = 'block';
+    document.getElementById('isTag').textContent = `Place #${already.place} réservée — ${already.pseudo}`;
+  }
+}
+
+function discordLogout() {
+  STATE.discordUser = null;
+  document.getElementById('insStep1').style.display = 'block';
+  document.getElementById('insStep2').style.display = 'none';
+  document.getElementById('insStep3').style.display = 'none';
+}
+
+/* ════════════════════════════════════════════════
+   INSCRIPTION FORM
+════════════════════════════════════════════════ */
+function submitForm(e) {
+  e.preventDefault();
+  let valid = true;
+  const pseudo = document.getElementById('fPseudo').value.trim();
+  const hw = document.getElementById('fHardware').value;
+  const avail = document.getElementById('fAvail').value;
+  const rules = document.getElementById('fRules').checked;
+  const discord = document.getElementById('fDiscordCheck').checked;
+  document.querySelectorAll('.form-error').forEach(el=>el.classList.remove('show'));
+  if (!pseudo) { document.getElementById('errPseudo').classList.add('show'); valid=false; }
+  if (hw !== 'both') { document.getElementById('errHardware').textContent='Switch 2 + Mario Kart World obligatoires pour participer.'; document.getElementById('errHardware').classList.add('show'); valid=false; }
+  if (!rules) { document.getElementById('errRules').classList.add('show'); valid=false; }
+  if (!valid) return;
+  const btn = document.getElementById('fSubmit');
+  btn.disabled = true; btn.textContent = '⏳ Enregistrement…';
+  // Simulate API call
+  setTimeout(() => {
+    const place = STATE.registrations.length + 1;
+    const reg = {
+      discordId: STATE.discordUser?.id || 'demo',
+      discord: document.getElementById('fDiscord').value,
+      pseudo, hw, avail,
+      comment: document.getElementById('fComment').value,
+      place, timestamp: new Date().toISOString()
+    };
+    STATE.registrations.push(reg);
+    try { localStorage.setItem('mkw_registrations', JSON.stringify(STATE.registrations)); } catch(e){}
+    document.getElementById('isTag').textContent = `Place #${place} réservée — ${pseudo}`;
+    document.getElementById('insStep2').style.display = 'none';
+    document.getElementById('insStep3').style.display = 'block';
+    updateSpots();
+  }, 1200);
+}
+
+function updateSpots() {
+  const count = STATE.registrations.length;
+  const left = Math.max(0, 24 - count);
+  const pct = Math.min(100, (count/24)*100);
+  document.getElementById('spotsCount').textContent = `${count} / 24 inscrits`;
+  document.getElementById('spotsLeft').textContent = left;
+  const fill = document.getElementById('spotsFill');
+  if (fill) { setTimeout(()=>{ fill.style.width = pct+'%'; fill.style.background = pct>75 ? 'linear-gradient(90deg,var(--red),var(--orange))' : 'linear-gradient(90deg,var(--blue),var(--green))'; }, 300); }
+}
+
+/* ════════════════════════════════════════════════
+   RANKING — SAISIE MANUELLE (24 slots)
+════════════════════════════════════════════════ */
+const SCORE_KEYS = ['s1','s2','ca','s3','te','cb','s4','cc','cd','s5'];
+const SCORE_LABELS = {s1:'S1',s2:'S2',ca:'CA',s3:'S3',te:'TE',cb:'CB',s4:'S4',cc:'CC',cd:'CD',s5:'S5'};
+const MAX_PLAYERS = 24;
+
+// Chargement depuis localStorage
+let manualData = JSON.parse(localStorage.getItem('mkw_ranking') || 'null');
+if (!manualData) {
+  manualData = Array.from({length: MAX_PLAYERS}, (_, i) => ({
+    name: '', avatarUrl: null,
+    s1:null,s2:null,ca:null,s3:null,te:null,cb:null,s4:null,cc:null,cd:null,s5:null,
+    total:null
+  }));
+}
+
+/* ── PANNEAU ADMIN ───────────────────────────── */
+function toggleAdminPanel() {
+  const panel = document.getElementById('adminPanel');
+  const isOpen = panel.style.display !== 'none';
+  panel.style.display = isOpen ? 'none' : 'block';
+  if (!isOpen) buildAdminSlots();
+}
+
+function buildAdminSlots() {
+  const container = document.getElementById('adminSlots');
+  container.innerHTML = '';
+  for (let i = 0; i < MAX_PLAYERS; i++) {
+    const p = manualData[i];
+    const slot = document.createElement('div');
+    slot.style.cssText = 'background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:14px 16px';
+    slot.innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <span style="font-family:var(--ft);font-size:.6rem;color:rgba(255,255,255,.3);min-width:24px">#${i+1}</span>
+        <input type="text" placeholder="Pseudo du joueur" value="${p.name||''}"
+          style="flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:6px 10px;color:var(--white);font-family:var(--fb);font-size:.8rem;outline:none"
+          oninput="manualData[${i}].name=this.value"
+          onfocus="this.style.borderColor='rgba(0,183,255,.4)'" onblur="this.style.borderColor='rgba(255,255,255,.1)'"/>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
+        ${SCORE_KEYS.map(k=>`
+          <div style="text-align:center">
+            <div style="font-family:var(--ft);font-size:.52rem;color:rgba(0,183,255,.7);margin-bottom:3px">${SCORE_LABELS[k]}</div>
+            <input type="number" step="0.01" min="1" max="24" placeholder="—" value="${p[k]!==null&&p[k]!==undefined?p[k]:''}"
+              style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:5px;padding:4px 5px;color:var(--white);font-family:var(--ft);font-size:.72rem;text-align:center;outline:none"
+              oninput="setScore(${i},'${k}',this.value)"
+              onfocus="this.style.borderColor='rgba(0,183,255,.35)'" onblur="this.style.borderColor='rgba(255,255,255,.08)'"/>
+          </div>`).join('')}
+      </div>`;
+    container.appendChild(slot);
+  }
+}
+
+function setScore(idx, key, val) {
+  const trimmed = val.trim();
+  manualData[idx][key] = (trimmed === '' || trimmed === '-') ? null : parseFloat(trimmed.replace(',','.')) || null;
+}
+
+function clearAllSlots() {
+  if (!confirm('Effacer tous les joueurs et scores ?')) return;
+  manualData = Array.from({length: MAX_PLAYERS}, () => ({
+    name:'',avatarUrl:null,s1:null,s2:null,ca:null,s3:null,te:null,cb:null,s4:null,cc:null,cd:null,s5:null,total:null
+  }));
+  buildAdminSlots();
+}
+
+function applyManualData() {
+  // Recalcule les totaux
+  const filled = manualData.filter(p => p.name && p.name.trim());
+  filled.forEach(p => {
+    const played = SCORE_KEYS.filter(k => p[k] !== null && p[k] !== undefined);
+    p.total = played.length ? parseFloat(played.reduce((a,k)=>a+p[k],0).toFixed(2)) : null;
+  });
+  // Sauvegarde
+  try { localStorage.setItem('mkw_ranking', JSON.stringify(manualData)); } catch(e){}
+  renderRanking(filled);
+  document.getElementById('adminPanel').style.display = 'none';
+  const now = new Date();
+  const ts = now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('rankGsText').innerHTML = `✅ Classement mis à jour à ${ts} · <a href="#" onclick="toggleAdminPanel();return false" style="color:var(--blue)">Modifier</a>`;
+}
+
+/* ── INIT RANKING ────────────────────────────── */
+function initRanking() {
+  const filled = manualData.filter(p => p.name && p.name.trim());
+  if (filled.length > 0) {
+    renderRanking(filled);
+  }
+  // Pas besoin de fetch, juste afficher le message par défaut
+}
+
+/* ── COMPAT: anciens appels ──────────────────── */
+function syncRanking() { toggleAdminPanel(); }
+function fetchSheet() { initRanking(); return Promise.resolve(); }
+function startAutoRefresh() {}
+function loadDemoData() {
+  const names=['MarioKing','ShellShock','DriftQueen','TurboBoost','BlueShellVic','RainbowRider',
+               'KartMaster','PowerSlide','ItemHunter','ComboKing','SpeedDemon','BananaSlip',
+               'StarPower','BowserForce','ToadSpeed','PeachWinner'];
+  const rnd = () => parseFloat((Math.random()*10+1).toFixed(1));
+  const data = names.map(name => {
+    const s1=rnd(),s2=rnd(),ca=rnd(),s3=rnd();
+    const total = parseFloat((s1+s2+ca+s3).toFixed(2));
+    return {name,s1,s2,ca,s3,te:null,cb:null,s4:null,cc:null,cd:null,s5:null,total,avatarUrl:null};
+  });
+  // Remplie manualData avec les démo
+  data.forEach((p,i)=>{ if(i<MAX_PLAYERS) Object.assign(manualData[i],p); });
+  renderRanking(data);
+  document.getElementById('rankGsText').innerHTML = '📊 Données démo chargées · <a href="#" onclick="toggleAdminPanel();return false" style="color:var(--blue)">Modifier</a>';
+}
+
+
+/* ── RENDER RANKING ──────────────────────────── */
+function renderRanking(data) {
+  STATE.rankData = data;
+  const wrap = document.getElementById('rankTable');
+  wrap.querySelectorAll('.rt-row,.rt-empty,.rt-loading,.rt-error').forEach(el=>el.remove());
+
+  if (!data || !data.length) {
+    const e=document.createElement('div');e.className='rt-empty';e.id='rankEmpty';
+    e.innerHTML='<span class="re-ico">🏁</span><p>Aucun joueur dans le classement</p><small>Le tableau sera alimenté automatiquement depuis Google Sheets</small>';
+    wrap.appendChild(e);
+    return;
+  }
+
+  const sorted = [...data].sort((a,b) => {
+    if (a.total === null && b.total === null) return 0;
+    if (a.total === null) return 1;
+    if (b.total === null) return -1;
+    return a.total - b.total;
+  });
+
+  sorted.forEach((p, idx) => {
+    const row = document.createElement('div');
+    row.className = 'rt-row' + (idx===0?' rt-top1':idx===1?' rt-top2':idx===2?' rt-top3':'');
+    row.dataset.name = (p.name||'').toLowerCase();
+    const rank = idx + 1;
+    const medal = rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':rank;
+    const scores = SCORE_KEYS.map(k => p[k]);
+    const initials = (p.name||'?').slice(0,2).toUpperCase();
+    const avatarHtml = p.avatarUrl
+      ? `<img src="${p.avatarUrl}" alt="av" style="width:100%;height:100%;object-fit:cover;border-radius:50%"/>`
+      : `<span>${initials}</span>`;
+    const scoreClass = (s) => {
+      if (s===null||s===undefined) return '';
+      if (s<=3) return 'style="color:var(--green)"';
+      if (s>=8) return 'style="color:var(--red)"';
+      return '';
+    };
+    row.innerHTML = `
+      <span class="rt-rank">${medal}</span>
+      <span class="rt-player">
+        <div class="rt-avatar">${avatarHtml}</div>
+        ${p.name||'?'}
+      </span>
+      ${scores.map(s=>`<span class="rt-score-cell" ${scoreClass(s)}>${s!==null&&s!==undefined?s:'—'}</span>`).join('')}
+      <span class="rt-total${idx<3?' best':''}">${p.total!==null&&p.total!==undefined?p.total:'—'}</span>`;
+    wrap.appendChild(row);
+  });
+
+  // Stats
+  document.getElementById('rstPlayers').textContent = data.length;
+  const playedCount = SCORE_KEYS.filter(k => sorted.some(p => p[k] !== null)).length;
+  document.getElementById('rstShuffles').textContent = playedCount + '/10';
+  if (sorted[0]) {
+    document.getElementById('rstLeader').textContent = sorted[0].name;
+    // Best score = lowest total (sum of shuffle means)
+    document.getElementById('rstBest').textContent = sorted[0].total !== null ? sorted[0].total : '—';
+  }
+
+  // Podium top 3
+  updatePodium(sorted);
+}
+
+/* ── PODIUM ──────────────────────────────────── */
+function updatePodium(sorted) {
+  const podium = document.getElementById('rankPodium');
+  if (!sorted || sorted.length < 1) { podium.style.display='none'; return; }
+  podium.style.display = 'block';
+  [[1,sorted[0]],[2,sorted[1]],[3,sorted[2]]].forEach(([rank,p]) => {
+    if (!p) return;
+    const initials = (p.name||'?').slice(0,2).toUpperCase();
+    const avEl = document.getElementById('podAv'+rank);
+    avEl.innerHTML = p.avatarUrl
+      ? `<img src="${p.avatarUrl}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover"/>`
+      : initials;
+    document.getElementById('podName'+rank).textContent = p.name||'—';
+    document.getElementById('podScore'+rank).textContent = p.total!==null&&p.total!==undefined ? p.total : '—';
+  });
+}
+
+/* ── FILTER ──────────────────────────────────── */
+function filterRanking() {
+  const q = document.getElementById('rankSearch').value.toLowerCase().trim();
+  document.querySelectorAll('#rankTable .rt-row').forEach(row => {
+    row.style.display = (!q || (row.dataset.name||'').includes(q)) ? '' : 'none';
+  });
+}
+
+/* ── SYNC BUTTON ─────────────────────────────── */
+function syncRanking() {
+  fetchSheet();
+}
+
+/* ── DEMO DATA ───────────────────────────────── */
+function loadDemoData() {
+  const names=['MarioKing','ShellShock','DriftQueen','TurboBoost','BlueShellVic','RainbowRider',
+               'KartMaster','PowerSlide','ItemHunter','ComboKing','SpeedDemon','BananaSlip',
+               'StarPower','BowserForce','ToadSpeed','PeachWinner'];
+  const rnd = () => parseFloat((Math.random()*10+1).toFixed(1));
+  const data = names.map(name => {
+    const s1=rnd(), s2=rnd(), ca=rnd(), s3=rnd();
+    // Total = SOMME des moyennes de chaque Shuffle (pas une moyenne globale)
+    const total = parseFloat((s1 + s2 + ca + s3).toFixed(2));
+    return {name, s1, s2, ca, s3, te:null, cb:null, s4:null, cc:null, cd:null, s5:null, total, avatarUrl:null};
+  });
+  renderRanking(data);
+  document.getElementById('rankGsText').innerHTML =
+    '📊 Données démo · <a href="#" onclick="fetchSheet();return false" style="color:var(--blue)">Charger le vrai classement</a>';
+}
+
+/* ════════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════════ */
+updateSpots();
+setTimeout(()=>{checkReveals();checkTimeline();}, 400);
+// Charger classement depuis localStorage au démarrage
+initRanking();
+
+/* ── ÉTOILES SCINTILLANTES HERO ──────────────── */
+(function() {
+  const container = document.getElementById('heroStars');
+  if (!container) return;
+  for (let i = 0; i < 28; i++) {
+    const star = document.createElement('div');
+    star.className = 'hstar';
+    star.style.left = Math.random()*100 + '%';
+    star.style.top = Math.random()*80 + '%';
+    star.style.animationDuration = (1.5 + Math.random()*3) + 's';
+    star.style.animationDelay = (Math.random()*4) + 's';
+    const size = 2 + Math.random()*3;
+    star.style.width = size+'px'; star.style.height = size+'px';
+    star.style.background = Math.random() > 0.5 ? 'var(--yellow)' : 'var(--blue)';
+    container.appendChild(star);
+  }
+})();
+
+console.log('%c🏁 MKW Tournament v4%c chargé !','color:#00B7FF;font-family:Orbitron,sans-serif;font-weight:900;font-size:14px','color:#FFD400;font-size:12px');
+</script>
+</body>
+</html>
